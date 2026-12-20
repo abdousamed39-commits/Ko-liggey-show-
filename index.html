@@ -3,194 +3,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KO LIGGEY SHOW - AUTHENTIQUE</title>
+<title>KO LIGGEY SHOW — AUTHENTIQUE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:white;text-align:center;background:#000}
-.page{max-width:620px;margin:0 auto;background:#070f14;min-height:100vh}
-.topbar{background:#000;padding:12px;font-size:13px;color:#ffd75e;font-weight:bold}
-.hero{background-image:url('fond2.jpg');background-size:cover;background-position:center}
-.hero-overlay{background:rgba(0,0,0,0.78);padding:22px 15px}
-h1{font-size:42px;margin:10px 0 0;color:#ffd75e}
-.badge{background:#ffd75e;color:#000;padding:10px 20px;border-radius:30px;font-weight:bold;display:inline-block;margin-top:10px}
-.countdown{background:rgba(0,0,0,0.85);border:1px solid #ffd75e;border-radius:20px;max-width:520px;margin:18px auto 0;padding:14px}
-.countdown h3{margin:0 0 10px;color:#ffd75e;font-size:15px}
-.time{display:flex;justify-content:center;gap:10px}
-.box{background:#000;border:1px solid #333;border-radius:12px;padding:10px;width:80px;min-height:70px}
-.box b{font-size:26px;display:block}
-.box span{font-size:11px;color:#ffd75e}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.carre{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;height:175px;background-size:cover;background-position:center;border:2px solid #ffd75e}
-.carre-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.62);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
-.carre b{font-size:19px}
-.carre span{font-size:13px;margin-top:6px;background:#ffd75e;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold}
-.carre.billet{background-image:url('fond2.jpg')}
-.carre.arsuku-bg{background-image:url('arsuku.jpg')}
-.carre.invite{background-image:url('fond.jpg')}
-.carre.pv{background-image:url('pointvente.jpg')}
-.carre.yt{background-image:url('fond2.jpg')}
-.carre.lieu{background-image:url('fond.jpg')}
-.view{display:none;padding:15px;text-align:left;min-height:100vh}
-.view.active{display:block}
-.back{width:100%;background:#ffd75e;color:#000;border:none;padding:14px 10px;border-radius:12px;font-weight:900;font-size:22px;cursor:pointer;margin-bottom:15px;display:flex;align-items:center;justify-content:center;gap:10px}
-.card{background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:10px}
-.card.vip{border:3px solid #ffd75e}
-.price{font-size:32px;font-weight:bold}
-.btn{display:block;background:#25D366;color:white;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px;text-align:center}
-.btn.vipbtn{background:#000}
-.arsuku-box{background:#ffd75e;color:#000;border-radius:16px;padding:15px;text-align:center}
-.arsuku-box img{width:100%;border-radius:12px;border:3px solid #000}
-.arsuku-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}
-.arsuku-photos img{width:100%;height:230px;object-fit:cover;border-radius:12px;border:3px solid #000}
-.arsuku-btn{display:inline-block;background:#000;color:#ffd75e;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
-.guest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.guest{background:#fff;color:#000;border-radius:12px;padding:5px;text-align:center}
-.guest img{width:100%;border-radius:8px;height:110px;object-fit:cover}
-.guest p{margin:5px 0;font-weight:bold;font-size:13px}
-.pv-img{width:100%;border-radius:14px;border:3px solid #ffd75e;margin-top:10px}
-.yt-img{width:100%;border-radius:14px;border:3px solid #ffd75e}
-.yt-btn{display:inline-block;background:#FF0000;color:white;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}
-.map-box{border-radius:14px;overflow:hidden;border:3px solid #ffd75e;margin-top:10px}
-.map-box iframe{width:100%;height:250px;border:0}
-.map-btn{display:block;background:#4285F4;color:white;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px;text-align:center}
-.partners{padding:20px;background:white;color:black}
-.partners span{font-size:24px;font-weight:900;margin:0 12px}
-.footer{padding:18px;font-size:13px;color:#aaa;background:#000}
+  :root{--gold:#ffd75e;--gold-dark:#d4a62c;--gold-glow:rgba(255,215,94,0.25);--bg-main:#06090e;--bg-card:rgba(18,24,34,0.85);--border-subtle:rgba(255,255,255,0.08);--text-main:#f8fafc;--text-muted:#94a3b8;--whatsapp:#25D366;--youtube:#FF0000;--maps:#4285F4}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text-main);background:radial-gradient(circle at top,#131b26 0%,#000000 70%);min-height:100vh;line-height:1.5}
+  .page{max-width:540px;margin:0 auto;background:var(--bg-main);min-height:100vh;box-shadow:0 0 60px rgba(0,0,0,0.9);border-left:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle);position:relative;overflow-x:hidden}
+  .topbar{background:rgba(0,0,0,0.9);backdrop-filter:blur(10px);padding:12px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800;text-align:center;border-bottom:1px solid rgba(255,215,94,0.2)}
+  .hero{background-image:url('fond2.jpg');background-size:cover;background-position:center;position:relative}
+  .hero-overlay{background:linear-gradient(180deg,rgba(6,9,14,0.72) 0%,rgba(6,9,14,0.96) 100%);padding:36px 20px 28px;text-align:center}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:6px}
+  h1{font-family:'Oswald',sans-serif;font-size:48px;line-height:1;margin:0;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(180deg,#fff5cc 0%,#ffd75e 60%,#c9971c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 16px rgba(255,215,94,0.25))}
+  .hero h2{font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:6px;margin:8px 0 18px;color:#fff;font-weight:500}
+  .badge{background:linear-gradient(135deg,#ffd75e 0%,#e0ab2b 100%);color:#000;padding:9px 20px;border-radius:50px;font-weight:800;font-size:12px;letter-spacing:0.8px;display:inline-block;box-shadow:0 4px 20px var(--gold-glow)}
+  .contact-info{margin:16px 0 0;font-size:12px;color:var(--text-muted)}
+  .contact-info a{color:#fff;text-decoration:none;font-weight:600}
+  .countdown{background:rgba(10,14,22,0.82);backdrop-filter:blur(12px);border:1px solid rgba(255,215,94,0.35);border-radius:20px;margin:24px auto 0;padding:16px 12px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+  .countdown h3{margin:0 0 12px;color:var(--gold);font-size:11px;letter-spacing:1.8px;text-transform:uppercase}
+  .time{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .box{background:rgba(0,0,0,0.65);border:1px solid var(--border-subtle);border-radius:14px;padding:12px 4px}
+  .box b{font-family:'Oswald',sans-serif;font-size:28px;line-height:1;display:block;color:#fff}
+  .box span{font-size:9px;letter-spacing:1px;color:var(--gold);font-weight:700;display:block;margin-top:4px}
+  .section-prompt{text-align:center;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin:20px 0 6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px 24px}
+  .carre{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;height:170px;background-size:cover;background-position:center;border:1px solid rgba(255,215,94,0.3);transition:transform 0.25s ease,border-color 0.25s ease,box-shadow 0.25s ease;box-shadow:0 8px 24px rgba(0,0,0,0.45)}
+  .carre:hover,.carre:active{transform:translateY(-3px) scale(0.98);border-color:var(--gold);box-shadow:0 12px 28px rgba(255,215,94,0.18)}
+  .carre-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,14,0.35) 0%,rgba(6,9,14,0.88) 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 10px;text-align:center}
+  .carre .icon{font-size:28px;margin-bottom:6px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))}
+  .carre b{font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:1px;color:#fff}
+  .carre span{font-size:10px;letter-spacing:0.6px;margin-top:6px;background:var(--gold);color:#000;padding:4px 10px;border-radius:50px;font-weight:800;text-transform:uppercase}
+  .carre.billet{background-image:url('fond2.jpg')}.carre.arsuku-bg{background-image:url('arsuku.jpg')}.carre.invite{background-image:url('fond.jpg')}.carre.pv{background-image:url('pointvente.jpg')}.carre.yt{background-image:url('fond2.jpg')}.carre.lieu{background-image:url('fond.jpg')}
+  .view{display:none;padding:18px 16px 36px;text-align:left;min-height:100vh;animation:fadeIn 0.3s ease}
+  .view.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .back{width:100%;background:rgba(255,215,94,0.12);color:var(--gold);border:1px solid rgba(255,215,94,0.4);padding:13px 16px;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;letter-spacing:1px;cursor:pointer;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s ease}
+  .back:hover{background:rgba(255,215,94,0.22)}
+  .view h2{font-family:'Oswald',sans-serif;font-size:28px;letter-spacing:1px;margin:0 0 16px;color:#fff;text-transform:uppercase}
+  .card{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--text-main);border-radius:20px;padding:22px 20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,0.35)}
+  .card.vip{border:1px solid var(--gold);background:linear-gradient(145deg,rgba(255,215,94,0.12) 0%,rgba(18,24,34,0.95) 60%);position:relative}
+  .vip-tag{position:absolute;top:16px;right:16px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:4px 10px;border-radius:50px;letter-spacing:0.8px}
+  .card-title{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);font-weight:800}
+  .card.vip .card-title{color:var(--gold)}
+  .price{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:#fff;margin:6px 0 8px}
+  .price-sub{font-size:13px;color:var(--text-muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;margin-left:6px}
+  .card-desc{color:var(--text-muted);font-size:14px;margin:0 0 16px}
+  .qty-row{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.45);border:1px solid var(--border-subtle);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+  .qty-label{font-size:13px;font-weight:700;color:var(--text-main)}
+  .qty-controls{display:flex;align-items:center;gap:12px}
+  .qty-btn{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,215,94,0.35);background:rgba(255,215,94,0.12);color:var(--gold);font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s ease}
+  .qty-btn:hover{background:rgba(255,215,94,0.25)}
+  .qty-val{font-family:'Oswald',sans-serif;font-size:20px;min-width:24px;text-align:center;color:#fff}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--whatsapp);color:#fff;padding:15px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:0.5px;text-align:center;transition:transform 0.2s ease,opacity 0.2s ease;box-shadow:0 6px 18px rgba(37,211,102,0.25)}
+  .btn:hover{opacity:0.92;transform:translateY(-1px)}
+  .btn.vipbtn{background:linear-gradient(135deg,#ffd75e 0%,#d4a62c 100%);color:#000;box-shadow:0 6px 20px var(--gold-glow)}
+  .btn.yt-btn{background:var(--youtube);box-shadow:0 6px 20px rgba(255,0,0,0.25)}
+  .btn.map-btn{background:var(--maps);box-shadow:0 6px 20px rgba(66,133,244,0.25)}
+  .arsuku-box{background:linear-gradient(160deg,#1b160a 0%,#0d1117 100%);border:1px solid var(--gold);border-radius:20px;padding:20px;text-align:center}
+  .arsuku-label{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800;margin:0 0 14px}
+  .arsuku-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .arsuku-photos img{width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,215,94,0.4)}
+  .audio-bar{margin:14px 0;display:flex;justify-content:center}
+  .audio-toggle{background:rgba(255,255,255,0.08);border:1px solid var(--border-subtle);color:#fff;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer}
+  .guest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+  .guest{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:16px;overflow:hidden;text-align:center}
+  .guest img{width:100%;height:140px;object-fit:cover;display:block}
+  .guest p{margin:0;padding:10px 6px;font-family:'Oswald',sans-serif;letter-spacing:0.8px;font-size:15px;color:#fff}
+  .extra-guests{margin-top:18px;padding:14px;background:rgba(255,215,94,0.08);border:1px dashed rgba(255,215,94,0.4);border-radius:14px;text-align:center;font-size:13px;font-weight:700;color:var(--gold);line-height:1.6}
+  .pv-img,.yt-img{width:100%;border-radius:14px;border:1px solid rgba(255,215,94,0.35);margin:12px 0;display:block}
+  .map-box{border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,94,0.35);margin:14px 0}
+  .map-box iframe{width:100%;height:260px;border:0;display:block}
+  .partners{padding:26px 16px;background:#0c1118;border-top:1px solid var(--border-subtle);text-align:center}
+  .partners h3{font-size:11px;letter-spacing:2px;color:var(--text-muted);margin:0 0 14px;text-transform:uppercase}
+  .partner-logos{display:flex;justify-content:center;align-items:center;gap:28px}
+  .partner-logos span{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;letter-spacing:1px}
+  .footer{padding:20px 16px;font-size:12px;color:var(--text-muted);background:#000;text-align:center;border-top:1px solid var(--border-subtle)}
 </style>
 </head>
 <body>
 <div class="page">
-<div id="headerZone">
-<div class="topbar">VFC CULTURE PRESENT - BILLETTERIE OFFICIELLE</div>
-<div class="hero"><div class="hero-overlay">
-<h1>KO LIGGEY SHOW</h1>
-<h2>AUTHENTIQUE</h2>
-<p><span class="badge">SAM 26 DEC 2026 - STADE OLYMPIQUE</span></p>
-<p>Service Commercial: 46 85 75 37 - 46 08 79 68<br>Authentiquebk@gmail.com</p>
-<div class="countdown">
-<h3>IL RESTE AVANT LE CONCERT - 26 DEC</h3>
-<div class="time">
-<div class="box"><b id="d">09</b><span>JOURS</span></div>
-<div class="box"><b id="h">00</b><span>HEURES</span></div>
-<div class="box"><b id="m">00</b><span>MINUTES</span></div>
-<div class="box"><b id="s">00</b><span>SECONDES</span></div>
-</div>
-</div>
-</div></div>
-</div>
-<div id="home">
-<p style="margin:15px 0 0;font-weight:bold;color:#ffd75e">👇 APPUIE SUR UN CARRÉ POUR ENTRER 👇</p>
-<div class="grid">
-<div class="carre billet" onclick="openView('v-billet')"><div class="carre-overlay"><b>🎟️ BILLETS</b><span>200 - 500 MRU</span></div></div>
-<div class="carre arsuku-bg" onclick="openView('v-arsuku')"><div class="carre-overlay"><b>🔥 ARSUKU</b><span>19 DEC - DISPONIBLE ▶️</span></div></div>
-<div class="carre invite" onclick="openView('v-invite')"><div class="carre-overlay"><b>⭐ INVITÉS</b><span>13 ARTISTES</span></div></div>
-<div class="carre pv" onclick="openView('v-pv')"><div class="carre-overlay"><b>📍 POINT DE VENTE</b><span>PRÈS DE CHEZ TOI</span></div></div>
-<div class="carre yt" onclick="openView('v-yt')"><div class="carre-overlay"><b>▶️ YOUTUBE</b><span>@authentiquebd</span></div></div>
-<div class="carre lieu" onclick="openView('v-lieu')"><div class="carre-overlay"><b>📍 LIEU</b><span>STADE OLYMPIQUE</span></div></div>
-</div>
-</div>
-<div id="v-billet" class="view">
-<button class="back" onclick="goHome()">⬅️ RETOUR</button>
-<h2>🎟️ ACHETE TON BILLET</h2>
-<div class="card"><b>SIMPLE</b><div class="price">200 MRU</div><p style="color:#555;font-size:14px">Accès Stade Olympique</p><a class="btn" href="https://wa.me/22246857537?text=Bonjour%20je%20veux%201%20billet%20SIMPLE%20200MRU">ACHETER SIMPLE - 200 MRU</a></div>
-<div class="card vip"><b>VIP</b><div class="price">500 MRU</div><p style="color:#555;font-size:14px">Place VIP + Proche scène</p><a class="btn vipbtn" href="https://wa.me/22246857537?text=Bonjour%20je%20veux%201%20billet%20VIP%20500MRU">ACHETER VIP - 500 MRU</a></div>
-</div>
-<div id="v-arsuku" class="view">
-<button class="back" onclick="goHome()">⬅️ RETOUR</button>
-<h2>🔥 ARSUKU - 19 DECEMBRE</h2>
-<div class="arsuku-box">
-<p><b>NGATAMAARE MUSIC PRESENTE</b></p>
-<div class="arsuku-photos">
-<img src="arsuku.jpg" alt="Annonce ARSUKU">
-<img src="tracklist.jpg" alt="Tracklist ARSUKU - 14 titres">
-</div>
-<p><b>RENDEZ-VOUS LE 19 DECEMBRE 2026</b><br>KO LIGGEY ✊</p>
-<p style="font-size:13px;font-weight:bold">14 TITRES - DISPONIBLE MAINTENANT</p>
-<p style="font-size:12px">Artwork designer : Sow Disi</p>
-<a class="arsuku-btn" href="https://youtube.com/playlist?list=PLc8LSwLoShzU&si=54rJZuTpc4vk_cqn" target="_blank">▶️ ÉCOUTER LA PLAYLIST - ARSUKU</a>
-</div>
-</div>
-<div id="v-invite" class="view">
-<button class="back" onclick="goHome()">⬅️ RETOUR</button>
-<h2>⭐ LES INVITÉS</h2>
-<div class="guest-grid">
-<div class="guest"><img src="l2dm.jpg"><p>L2DM</p></div>
-<div class="guest"><img src="buzz.jpg"><p>BUZZ SHIT</p></div>
-<div class="guest"><img src="idy.jpg"><p>IDY LE NEG</p></div>
-<div class="guest"><img src="ceepee.jpg"><p>CEEPEE</p></div>
-<div class="guest"><img src="absen.jpg"><p>ABSEN</p></div>
-<div class="guest"><img src="mozbi.jpg"><p>MOZBI</p></div>
-<div class="guest"><img src="manbour.jpg"><p>MANBOUR</p></div>
-<div class="guest"><img src="negro.jpg"><p>NEGRO SNAKE</p></div>
-<div class="guest"><img src="binete.jpg"><p>BINETE TALL</p></div>
-<div class="guest"><img src="papa.jpg"><p>PAPA SMOCK</p></div>
-<div class="guest"><img src="movelly.jpg"><p>MO VELLY</p></div>
-<div class="guest"><img src="soldier.jpg"><p>SOLDIER HEMS</p></div>
-<div class="guest"><img src="abda.jpg"><p>ABDA MC</p></div>
-</div>
-<p><b>+ ALBERT ET NINHO - BIROU K - SIDI ELYAA - LE BARON - JALAAW</b></p>
-</div>
-<div id="v-pv" class="view">
-<button class="back" onclick="goHome()">⬅️ RETOUR</button>
-<h2>📍 POINT DE VENTE PHYSIQUE</h2>
-<div class="card"><b>SIMPLE : 200 MRU - VIP : 500 MRU</b><p>Achète près de chez toi</p><img class="pv-img" src="pointvente.jpg"><p style="font-size:13px">Zoome pour voir ton quartier. Ex : PK8 - 43 28 13 40 / Cité Plage - 46 85 75 37</p><a class="btn" href="https://wa.me/22246857537?text=Bonjour%20je%20veux%20savoir%20le%20point%20de%20vente%20le%20plus%20proche">TROUVER MON POINT DE VENTE</a></div>
-</div>
-<div id="v-yt" class="view">
-<button class="back" onclick="goHome()">⬅️ RETOUR</button>
-<h2>▶️ YOUTUBE</h2>
-<div class="card" style="text-align:center"><a href="https://youtube.com/@authentiquebd" target="_blank"><img class="yt-img" src="fond2.jpg"></a><p>Clique pour voir les clips</p><a class="yt-btn" href="https://youtube.com/@authentiquebd" target="_blank">S'ABONNER - @authentiquebd</a></div>
-</div>
-<div id="v-lieu" class="view">
-<button class="back" onclick="goHome()">⬅️ RETOUR</button>
-<h2>📍 OÙ SE PASSE LE CONCERT ? - 26 DEC</h2>
-<div class="card"><b>Stade Olympique de Nouakchott</b><br>Samedi 26 Dec 2026<div class="map-box"><iframe src="https://www.google.com/maps?q=Stade%20Olympique%20de%20Nouakchott&output=embed"></iframe></div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Stade+Olympique+de+Nouakchott" target="_blank">📍 VOIR SUR GOOGLE MAPS</a></div>
-</div>
-<div id="footerZone">
-<div class="partners"><h3>NOS PARTENAIRES OFFICIELS</h3><span>CANAL+</span> <span style="color:#d11a2a">PULAAGU</span></div>
-<div class="footer">KO LIGGEY SHOW - 26 DEC 2026 - Stade Olympique Nouakchott<br>Site Officiel VFC Culture</div>
-</div>
+
+  <div id="headerZone">
+    <div class="topbar">VFC Culture Présente • Billetterie Officielle</div>
+    <div class="hero">
+      <div class="hero-overlay">
+        <div class="eyebrow">Concert Événement • Nouakchott</div>
+        <h1>KO LIGGEY SHOW</h1>
+        <h2>AUTHENTIQUE</h2>
+        <span class="badge">SAM 26 DÉC 2026 • STADE OLYMPIQUE</span>
+        <p class="contact-info">
+          Commercial : <a href="tel:46857537">46 85 75 37</a> — <a href="tel:46087968">46 08 79 68</a><br>
+          <a href="mailto:Authentiquebk@gmail.com">Authentiquebk@gmail.com</a>
+        </p>
+
+        <div class="countdown">
+          <h3>Compte à rebours avant le show</h3>
+          <div class="time">
+            <div class="box"><b id="d">00</b><span>JOURS</span></div>
+            <div class="box"><b id="h">00</b><span>HEURES</span></div>
+            <div class="box"><b id="m">00</b><span>MIN</span></div>
+            <div class="box"><b id="s">00</b><span>SEC</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="home">
+    <p class="section-prompt">Sélectionnez une rubrique</p>
+    <div class="grid">
+      <div class="carre billet" onclick="openView('v-billet')">
+        <div class="carre-overlay"><span class="icon">🎟️</span><b>BILLETS</b><span>200 - 500 MRU</span></div>
+      </div>
+      <div class="carre arsuku-bg" onclick="openView('v-arsuku')">
+        <div class="carre-overlay"><span class="icon">🔥</span><b>ARSUKU</b><span>DISPONIBLE ▶</span></div>
+      </div>
+      <div class="carre invite" onclick="openView('v-invite')">
+        <div class="carre-overlay"><span class="icon">⭐</span><b>INVITÉS</b><span>13+ ARTISTES</span></div>
+      </div>
+      <div class="carre pv" onclick="openView('v-pv')">
+        <div class="carre-overlay"><span class="icon">📍</span><b>POINTS DE VENTE</b><span>PRÈS DE CHEZ TOI</span></div>
+      </div>
+      <div class="carre yt" onclick="openView('v-yt')">
+        <div class="carre-overlay"><span class="icon">▶️</span><b>YOUTUBE</b><span>@authentiquebd</span></div>
+      </div>
+      <div class="carre lieu" onclick="openView('v-lieu')">
+        <div class="carre-overlay"><span class="icon">🏟️</span><b>LE LIEU</b><span>STADE OLYMPIQUE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILLETS -->
+  <div id="v-billet" class="view">
+    <button class="back" onclick="goHome()">← RETOUR À L'ACCUEIL</button>
+    <h2>🎟️ Billetterie Officielle</h2>
+
+    <div class="card">
+      <div class="card-title">Billet Standard</div>
+      <div class="price"><span id="simpleTotal">200</span> MRU <span class="price-sub">(200 / billet)</span></div>
+      <p class="card-desc">Accès général au Stade Olympique de Nouakchott pour le concert du 26 décembre.</p>
+      <div class="qty-row">
+        <span class="qty-label">Quantité</span>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeQty('simple', -1)">−</button>
+          <span class="qty-val" id="simpleQty">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty('simple', 1)">+</button>
+        </div>
+      </div>
+      <a id="simpleBtn" class="btn" href="https://wa.me/22246857537?text=Bonjour%20je%20veux%201%20billet%20SIMPLE%20%28200%20MRU%29">Commander 1 billet SIMPLE — 200 MRU</a>
+    </div>
+
+    <div class="card vip">
+      <span class="vip-tag">RECOMMANDÉ</span>
+      <div class="card-title">Pass VIP</div>
+      <div class="price"><span id="vipTotal">500</span> MRU <span class="price-sub">(500 / billet)</span></div>
+      <p class="card-desc">Zone VIP privilégiée, accès rapide et emplacement au plus près de la scène.</p>
+      <div class="qty-row">
+        <span class="qty-label">Quantité</span>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeQty('vip', -1)">−</button>
+          <span class="qty-val" id="vipQty">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty('vip', 1)">+</button>
+        </div>
+      </div>
+      <a id="vipBtn" class="btn vipbtn" href="https://wa.me/22246857537?text=Bonjour%20je%20veux%201%20billet%20VIP%20%28500%20MRU%29">Réserver 1 Pass VIP — 500 MRU</a>
+    </div>
+  </div>
+
+  <!-- ARSUKU -->
+  <div id="v-arsuku" class="view">
+    <button class="back" onclick="goHome()">← RETOUR À L'ACCUEIL</button>
+    <h2>🔥 ARSUKU — L'Album</h2>
+    <div class="arsuku-box">
+      <p class="arsuku-label">Ngatamaare Music Présente</p>
+      <div class="arsuku-photos">
+        <img src="arsuku.jpg" alt="Annonce ARSUKU">
+        <img src="tracklist.jpg" alt="Tracklist ARSUKU - 14 titres">
+      </div>
+      <p style="margin: 10px 0 4px; font-weight: 800; font-size: 16px;">14 TITRES • DISPONIBLE MAINTENANT</p>
+      <p style="margin: 0; font-size: 13px; color: var(--text-muted);">Sortie le 19 Décembre 2026 • KO LIGGEY ✊</p>
+      <p style="margin: 6px 0 16px; font-size: 11px; color: var(--text-muted);">Artwork : Sow Disi</p>
+
+      <div class="audio-bar">
+        <button class="audio-toggle" id="audioBtn" onclick="toggleArsukuAudio()">⏸️ Mettre en pause l'extrait</button>
+      </div>
+
+      <a class="btn vipbtn" href="https://youtube.com/playlist?list=PLc8LSwLoShzU&si=54rJZuTpc4vk_cqn" target="_blank">▶ Écouter la playlist sur YouTube</a>
+    </div>
+  </div>
+  <!-- INVITÉS -->
+  <div id="v-invite" class="view">
+    <button class="back" onclick="goHome()">← RETOUR À L'ACCUEIL</button>
+    <h2>⭐ Les Artistes Invités</h2>
+    <div class="guest-grid">
+      <div class="guest"><img src="l2dm.jpg" alt="L2DM"><p>L2DM</p></div>
+      <div class="guest"><img src="buzz.jpg" alt="BUZZ SHIT"><p>BUZZ SHIT</p></div>
+      <div class="guest"><img src="idy.jpg" alt="IDY LE NEG"><p>IDY LE NEG</p></div>
+      <div class="guest"><img src="ceepee.jpg" alt="CEEPEE"><p>CEEPEE</p></div>
+      <div class="guest"><img src="absen.jpg" alt="ABSEN"><p>ABSEN</p></div>
+      <div class="guest"><img src="mozbi.jpg" alt="MOZBI"><p>MOZBI</p></div>
+      <div class="guest"><img src="manbour.jpg" alt="MANBOUR"><p>MANBOUR</p></div>
+      <div class="guest"><img src="negro.jpg" alt="NEGRO SNAKE"><p>NEGRO SNAKE</p></div>
+      <div class="guest"><img src="binete.jpg" alt="BINETE TALL"><p>BINETE TALL</p></div>
+      <div class="guest"><img src="papa.jpg" alt="PAPA SMOCK"><p>PAPA SMOCK</p></div>
+      <div class="guest"><img src="movelly.jpg" alt="MO VELLY"><p>MO VELLY</p></div>
+      <div class="guest"><img src="soldier.jpg" alt="SOLDIER HEMS"><p>SOLDIER HEMS</p></div>
+      <div class="guest"><img src="abda.jpg" alt="ABDA MC"><p>ABDA MC</p></div>
+    </div>
+    <div class="extra-guests">
+      + ALBERT ET NINHO • BIROU K • SIDI ELYAA • LE BARON • JALAAW
+    </div>
+  </div>
+
+  <!-- POINTS DE VENTE -->
+  <div id="v-pv" class="view">
+    <button class="back" onclick="goHome()">← RETOUR À L'ACCUEIL</button>
+    <h2>📍 Points de vente physiques</h2>
+    <div class="card">
+      <div class="card-title">Simple : 200 MRU • VIP : 500 MRU</div>
+      <p class="card-desc" style="margin-top:6px;">Retrouvez nos billets près de chez vous à Nouakchott.</p>
+      <img class="pv-img" src="pointvente.jpg" alt="Points de vente">
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+        Zoomez sur l'image pour voir votre quartier.<br>
+        Ex : <strong style="color:#fff">PK8</strong> (43 28 13 40) • <strong style="color:#fff">Cité Plage</strong> (46 85 75 37)
+      </p>
+      <a class="btn" href="https://wa.me/22246857537?text=Bonjour%20je%20veux%20savoir%20le%20point%20de%20vente%20le%20plus%20proche">Trouver mon point de vente</a>
+    </div>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div id="v-yt" class="view">
+    <button class="back" onclick="goHome()">← RETOUR À L'ACCUEIL</button>
+    <h2>▶️ Chaîne YouTube</h2>
+    <div class="card" style="text-align:center">
+      <a href="https://youtube.com/@authentiquebd" target="_blank">
+        <img class="yt-img" src="fond2.jpg" alt="YouTube Authentique">
+      </a>
+      <p class="card-desc">Retrouvez tous les clips officiels, teasers et exclusivités.</p>
+      <a class="btn yt-btn" href="https://youtube.com/@authentiquebd" target="_blank">S'abonner à @authentiquebd</a>
+    </div>
+  </div>
+
+  <!-- LIEU -->
+  <div id="v-lieu" class="view">
+    <button class="back" onclick="goHome()">← RETOUR À L'ACCUEIL</button>
+    <h2>🏟️ Lieu du concert</h2>
+    <div class="card">
+      <div class="card-title">Samedi 26 Décembre 2026</div>
+      <div class="price" style="font-size:26px;">Stade Olympique de Nouakchott</div>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps?q=Stade%20Olympique%20de%20Nouakchott&output=embed" loading="lazy"></iframe>
+      </div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Stade+Olympique+de+Nouakchott" target="_blank">Ouvrir l'itinéraire sur Google Maps</a>
+    </div>
+  </div>
+
+  <div id="footerZone">
+    <div class="partners">
+      <h3>Partenaires Officiels</h3>
+      <div class="partner-logos">
+        <span style="color:#fff">CANAL+</span>
+        <span style="color:#ff3b4b">PULAAGU</span>
+      </div>
+    </div>
+    <div class="footer">
+      KO LIGGEY SHOW • 26 DÉC 2026 • Stade Olympique Nouakchott<br>
+      © 2026 Site Officiel VFC Culture
+    </div>
+  </div>
+
 </div>
 <audio id="arsukuAudio" src="arsuku.mp3" preload="auto" style="display:none"></audio>
+
 <script>
-function stopArsuku(){
-  var a = document.getElementById('arsukuAudio');
-  if(a){ a.pause(); a.currentTime = 0; }
-}
-function openView(id){
-  stopArsuku();
-  document.getElementById('home').style.display='none';
-  document.getElementById('headerZone').style.display='none';
-  document.getElementById('footerZone').style.display='none';
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-  if(id === 'v-arsuku'){
-    var a = document.getElementById('arsukuAudio');
-    if(a){ a.currentTime = 0; a.play(); }
+  const audioEl = document.getElementById('arsukuAudio');
+  const audioBtn = document.getElementById('audioBtn');
+
+  const ticketState = {
+    simple: { qty: 1, price: 200, label: 'SIMPLE', verb: 'Commander' },
+    vip: { qty: 1, price: 500, label: 'VIP', verb: 'Réserver' }
+  };
+
+  function changeQty(type, delta) {
+    const item = ticketState[type];
+    item.qty = Math.min(10, Math.max(1, item.qty + delta));
+    const total = item.qty * item.price;
+
+    document.getElementById(`${type}Qty`).textContent = item.qty;
+    document.getElementById(`${type}Total`).textContent = total;
+
+    const btn = document.getElementById(`${type}Btn`);
+    const billetWord = item.qty > 1 ? 'billets' : 'billet';
+    const passLabel = type === 'vip' ? `Pass ${item.label}` : `billet ${item.label}`;
+    btn.textContent = `${item.verb} ${item.qty} ${passLabel} — ${total} MRU`;
+
+    const msg = `Bonjour je veux ${item.qty} ${billetWord} ${item.label} (${total} MRU)`;
+    btn.href = `https://wa.me/22246857537?text=${encodeURIComponent(msg)}`;
   }
-}
-function goHome(){
-  stopArsuku();
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
-  document.getElementById('home').style.display='block';
-  document.getElementById('headerZone').style.display='block';
-  document.getElementById('footerZone').style.display='block';
-  window.scrollTo(0,0);
-}
-function setText(id, val){
-  var el = document.getElementById(id);
-  if(el){ el.textContent = val < 10 ? "0"+val : val; }
-}
-function update(){
-  var now = new Date().getTime();
-  var t1 = new Date("2026-12-26T20:00:00").getTime();
-  var diff = t1 - now; if(diff<0) diff=0;
-  setText("d", Math.floor(diff/86400000));
-  setText("h", Math.floor(diff/3600000)%24);
-  setText("m", Math.floor(diff/60000)%60);
-  setText("s", Math.floor(diff/1000)%60);
-}
-update(); setInterval(update,1000);
+
+  function stopArsuku() {
+    if (audioEl) {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+    }
+  }
+
+  function toggleArsukuAudio() {
+    if (!audioEl) return;
+    if (audioEl.paused) {
+      audioEl.play().catch(() => {});
+      if (audioBtn) audioBtn.textContent = "⏸️ Mettre en pause l'extrait";
+    } else {
+      audioEl.pause();
+      if (audioBtn) audioBtn.textContent = "▶️ Reprendre l'extrait";
+    }
+  }
+
+  function openView(id) {
+    stopArsuku();
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('headerZone').style.display = 'none';
+    document.getElementById('footerZone').style.display = 'none';
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+
+    if (id === 'v-arsuku' && audioEl) {
+      audioEl.currentTime = 0;
+      audioEl.play().then(() => {
+        if (audioBtn) audioBtn.textContent = "⏸️ Mettre en pause l'extrait";
+      }).catch(() => {
+        if (audioBtn) audioBtn.textContent = "▶️ Écouter l'extrait";
+      });
+    }
+  }
+
+  function goHome() {
+    stopArsuku();
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('home').style.display = 'block';
+    document.getElementById('headerZone').style.display = 'block';
+    document.getElementById('footerZone').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function setText(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val < 10 ? "0" + val : val;
+  }
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const target = new Date("2026-12-26T20:00:00").getTime();
+    let diff = target - now;
+    if (diff < 0) diff = 0;
+    setText("d", Math.floor(diff / 86400000));
+    setText("h", Math.floor(diff / 3600000) % 24);
+    setText("m", Math.floor(diff / 60000) % 60);
+    setText("s", Math.floor(diff / 1000) % 60);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
