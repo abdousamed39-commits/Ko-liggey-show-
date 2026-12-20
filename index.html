@@ -40,6 +40,8 @@ h1{font-size:42px;margin:10px 0 0;color:#ffd75e}
 .btn.vipbtn{background:#000}
 .arsuku-box{background:#ffd75e;color:#000;border-radius:16px;padding:15px;text-align:center}
 .arsuku-box img{width:100%;border-radius:12px;border:3px solid #000}
+.arsuku-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}
+.arsuku-photos img{width:100%;height:230px;object-fit:cover;border-radius:12px;border:3px solid #000}
 .arsuku-btn{display:inline-block;background:#000;color:#ffd75e;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
 .guest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 .guest{background:#fff;color:#000;border-radius:12px;padding:5px;text-align:center}
@@ -80,7 +82,7 @@ h1{font-size:42px;margin:10px 0 0;color:#ffd75e}
 <p style="margin:15px 0 0;font-weight:bold;color:#ffd75e">👇 APPUIE SUR UN CARRÉ POUR ENTRER 👇</p>
 <div class="grid">
 <div class="carre billet" onclick="openView('v-billet')"><div class="carre-overlay"><b>🎟️ BILLETS</b><span>200 - 500 MRU</span></div></div>
-<div class="carre arsuku-bg" onclick="openView('v-arsuku')"><div class="carre-overlay"><b>🔥 ARSUKU</b><span>19 DEC - BIENTÔT</span></div></div>
+<div class="carre arsuku-bg" onclick="openView('v-arsuku')"><div class="carre-overlay"><b>🔥 ARSUKU</b><span>19 DEC - DISPONIBLE ▶️</span></div></div>
 <div class="carre invite" onclick="openView('v-invite')"><div class="carre-overlay"><b>⭐ INVITÉS</b><span>13 ARTISTES</span></div></div>
 <div class="carre pv" onclick="openView('v-pv')"><div class="carre-overlay"><b>📍 POINT DE VENTE</b><span>PRÈS DE CHEZ TOI</span></div></div>
 <div class="carre yt" onclick="openView('v-yt')"><div class="carre-overlay"><b>▶️ YOUTUBE</b><span>@authentiquebd</span></div></div>
@@ -98,11 +100,14 @@ h1{font-size:42px;margin:10px 0 0;color:#ffd75e}
 <h2>🔥 ARSUKU - 19 DECEMBRE</h2>
 <div class="arsuku-box">
 <p><b>NGATAMAARE MUSIC PRESENTE</b></p>
-<img src="arsuku.jpg">
+<div class="arsuku-photos">
+<img src="arsuku.jpg" alt="Annonce ARSUKU">
+<img src="tracklist.jpg" alt="Tracklist ARSUKU - 14 titres">
+</div>
 <p><b>RENDEZ-VOUS LE 19 DECEMBRE 2026</b><br>KO LIGGEY ✊</p>
-<p style="font-size:13px;font-weight:bold"></p>
+<p style="font-size:13px;font-weight:bold">14 TITRES - DISPONIBLE MAINTENANT</p>
 <p style="font-size:12px">Artwork designer : Sow Disi</p>
-<a class="arsuku-btn" href="https://youtube.com/@authentiquebd" target="_blank">⏳ BIENTÔT - VOIR SUR YOUTUBE</a>
+<a class="arsuku-btn" href="https://youtube.com/playlist?list=PLc8LSwLoShzU&si=54rJZuTpc4vk_cqn" target="_blank">▶️ ÉCOUTER LA PLAYLIST - ARSUKU</a>
 </div>
 </div>
 <div id="v-invite" class="view">
@@ -188,4 +193,4 @@ function update(){
 update(); setInterval(update,1000);
 </script>
 </body>
-  </html>
+</html>
